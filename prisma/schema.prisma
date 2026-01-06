@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Instrument {
+  symbol          String         @id @unique
+  lastTradedPrice Float
+  portfolioItems  PortfolioItem[]
+  orders          Order[]
+  trades          Trade[]
+}
+
+model PortfolioItem {
+  symbol       String     @id @unique
+  quantity     Int
+  averagePrice Float
+  instrument   Instrument @relation(fields: [symbol], references: [symbol])
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  symbol       String
+  type         OrderType
+  style        OrderStyle
+  quantity     Int
+  price        Float?
+  status       OrderStatus
+  createdAt    DateTime    @default(now())
+  instrument   Instrument  @relation(fields: [symbol], references: [symbol])
+}
+
+model Trade {
+  id        Int        @id @default(autoincrement())
+  symbol    String
+  quantity  Int
+  price     Float
+  type      OrderType
+  timestamp DateTime   @default(now())
+  instrument Instrument @relation(fields: [symbol], references: [symbol])
+}
+
+enum OrderType {
+  BUY
+  SELL
+}
+
+enum OrderStyle {
+  MARKET
+  LIMIT
+}
+
+enum OrderStatus {
+  NEW
+  PLACED
+  EXECUTED
+  REJECTED
+}

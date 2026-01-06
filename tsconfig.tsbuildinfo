@@ -1,0 +1,1 @@
+{"root":["./src/index.ts","./src/prismaClient.ts","./src/controllers/instrumentController.ts","./src/controllers/orderController.ts","./src/controllers/portfolioController.ts","./src/controllers/tradeController.ts"],"version":"5.9.3"}
